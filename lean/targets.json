@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-203448-AB69-AgamaOddPrimePrefixConjecture31",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let H be the first n odd primes in increasing order, where n is a positive odd integer. Let L be their sum and P their product. Then L divides P in the integers, or L is prime, or L has exactly two distinct prime divisors.",
+          "title": "Agama’s Conjecture 3.1 on sums of odd-length prefixes of odd primes",
+          "value": "The trichotomy connects the additive and multiplicative structure of initial segments of the odd primes."
+        },
+        "zh": {
+          "statement": "取前 n 个奇素数，按递增次序组成 H，其中 n 为正奇数。记元素和为 L，元素积为 P。则 L 在整数中整除 P，或 L 是素数，或 L 恰有两个不同的素因子。",
+          "title": "Agama 关于奇素数奇长初段之和的猜想 3.1",
+          "value": "三择一猜想把奇素数初段的和、积与元素和的素因子联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Theophilus Agama"
+        ],
+        "locator": "Complete Sets, arXiv:1802.05124v2, Definition 3.1 (p. 2) and Conjecture 3.1 (p. 5).",
+        "path": "README.md",
+        "prior_credit": "Theophilus Agama proposed the trichotomy in 2018. The trureturing AgamaOddPrimePrefix.result refutes it with the first 93 odd primes, whose sum is 21035 = 5 × 7 × 601. The 2020 journal version uses primes dividing the sum to exponent exactly one. This target follows the preprint.",
+        "revision": "e90f69ed7cb7c9dbff0ecd7a4b2b2f396c9f64ad",
+        "sha256": "193a5b5f8f5c63303334f0199148263547ce7ab1b2cba03853a4f174c644ef64"
+      },
+      "state": "preparing",
+      "target_digest": "2d34de7c6941c943665426104beeb48ace60279980e8215db313b3a3e85408eb"
+    }
+  }
 }
