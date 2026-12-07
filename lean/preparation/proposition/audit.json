@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first and last conditions exclude the empty list and require last itself to be an odd prime.",
+      "clause": "prefix",
+      "conclusion": "These data uniquely enumerate the first n odd primes for their length n.",
+      "definitions": "Pairwise strict order prevents repeated entries. Membership in both directions excludes gaps and extra terms.",
+      "dependencies": "List membership, Nat.Prime and Odd match the number-theoretic objects in the source.",
+      "hypotheses": "The list starts at 3, ends at last, increases strictly and contains precisely the odd primes up to last.",
+      "nonvacuity": "The list [3] with last 3 is one such prefix.",
+      "quantifiers": "For every list and last element satisfying the prefix predicate.",
+      "scope_and_credit": "Agama, Conjecture 3.1, arXiv v2 page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix is impossible; even positive lengths are outside the original assertion.",
+      "clause": "parity",
+      "conclusion": "Exactly the positive odd sizes are covered.",
+      "definitions": "Odd ps.length is the oddness of the cardinality of the strictly increasing enumeration.",
+      "dependencies": "List.length counts entries, which agree with set cardinality by strict ordering.",
+      "hypotheses": "The original n counts the elements, so the length hypothesis is placed after the prefix predicate.",
+      "nonvacuity": "Both length 1 and length 93 satisfy this condition.",
+      "quantifiers": "Every admitted prefix with odd natural-number length is quantified.",
+      "scope_and_credit": "The preprint explicitly restricts the set to odd length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=93 the sum is 21035 with distinct prime factors 5, 7 and 601. This is a counterexample and does not alter the universal statement.",
+      "clause": "three-alternatives",
+      "conclusion": "The target says L divides P, or L is prime, or the factor count equals two, with the original direction.",
+      "definitions": "Integer divisibility is completeness in Definition 3.1. The natural prime-factor set counts distinct prime divisors of the sum.",
+      "dependencies": "Finset sums/products forget ordering only; strict order already prevents multiplicities.",
+      "hypotheses": "Every entry is a positive prime and distinct.",
+      "nonvacuity": "At n=1 the sum is prime and divides the product. The positive integer sum has a well-defined factor count.",
+      "quantifiers": "The same prefix supplies all three alternatives of one disjunction.",
+      "scope_and_credit": "Agama supplied the conjecture. The fixed trureturing result refutes both the preprint and journal readings.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7289b6b7f0a7921ecc80b15b4f8bd19f3fbf4bfdba6fd1fa892c2ef9bd24943e",
+  "repository": "lean4human/L4H-20261207-203448-AB69-AgamaOddPrimePrefixConjecture31",
+  "reviewer_operation": "site-review-yCFZREZs9BBSSWEd4otzvitWHwv6NbOVoG7VSrYXuNg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the whole trichotomy in Agama, arXiv v2 p. 5, and the integer definition on p. 2. The enumeration gives each positive odd prime prefix exactly once and all three alternatives share its sum. The distinct-factor count follows the preprint. The exponent-one count in the journal version is a separate reading.",
+  "source_digest": "193a5b5f8f5c63303334f0199148263547ce7ab1b2cba03853a4f174c644ef64",
+  "target_id": "proposition"
+}
