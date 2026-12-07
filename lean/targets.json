@@ -24,6 +24,30 @@
           "value": "三择一猜想把奇素数初段的和、积与元素和的素因子联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton list containing 3 has odd length, and the first 93 odd primes are a longer admissible prefix. Pairwise order makes conversion to a finset preserve every element.",
+        "correspondence": {
+          "conclusion": "Then L divides P in the integers, or L is prime, or L has exactly two distinct prime divisors.",
+          "correspondence": "The three disjuncts appear in the original order. The last one counts distinct primes as in arXiv v2. The qualifier on the length applies to the entire disjunction.",
+          "definitions": "The primes begin at 3 and appear in increasing order without omissions. Completeness in the integers means that the sum divides the product. The function ω counts distinct prime divisors of the sum.",
+          "hypotheses": "Quantify over all finite increasing prefixes starting with 3 and ending at last, with exactly the odd primes up to last. Odd length includes the single-prime prefix.",
+          "reviewer": "site-review-yCFZREZs9BBSSWEd4otzvitWHwv6NbOVoG7VSrYXuNg",
+          "scope": "The three disjuncts appear in the original order. The last one counts distinct primes as in arXiv v2. The qualifier on the length applies to the entire disjunction.",
+          "source_statement": "Let H be the first n odd primes in increasing order, where n is a positive odd integer. Let L be their sum and P their product. Then L divides P in the integers, or L is prime, or L has exactly two distinct prime divisors."
+        },
+        "dependencies": "The inequalities, primality and finset primeFactors count are from Mathlib. Integer divisibility expresses Agama’s definition of a complete set.",
+        "domains": "Quantify over all finite increasing prefixes starting with 3 and ending at last, with exactly the odd primes up to last. Odd length includes the single-prime prefix.",
+        "evidence": {
+          "audit_sha256": "aab71c5f84a136a0b01312d675ef16ef8aa3ae153e22a7085aa34b5ef66c179d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7289b6b7f0a7921ecc80b15b4f8bd19f3fbf4bfdba6fd1fa892c2ef9bd24943e"
+        },
+        "nonvacuity": "The singleton list containing 3 has odd length, and the first 93 odd primes are a longer admissible prefix. Pairwise order makes conversion to a finset preserve every element.",
+        "preparer": "site-publication-e90f69ed7cb7c9dbff0ecd7a4b2b2f396c9f64ad",
+        "reviewer": "site-review-yCFZREZs9BBSSWEd4otzvitWHwv6NbOVoG7VSrYXuNg",
+        "source_sha256": "193a5b5f8f5c63303334f0199148263547ce7ab1b2cba03853a4f174c644ef64",
+        "target_digest": "2d34de7c6941c943665426104beeb48ace60279980e8215db313b3a3e85408eb"
+      },
       "source": {
         "authors": [
           "Theophilus Agama"
@@ -34,7 +58,7 @@
         "revision": "e90f69ed7cb7c9dbff0ecd7a4b2b2f396c9f64ad",
         "sha256": "193a5b5f8f5c63303334f0199148263547ce7ab1b2cba03853a4f174c644ef64"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d34de7c6941c943665426104beeb48ace60279980e8215db313b3a3e85408eb"
     }
   }

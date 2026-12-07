@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let H be the first n odd primes in increasing order, where n is a positive odd integer.",
+      "id": "prefix",
+      "lean_fragment": "ps.Pairwise (· < ·) ∧ ∀ p : ℕ, p ∈ ps ↔ p.Prime ∧ Odd p ∧ p ≤ last",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where n is a positive odd integer",
+      "id": "parity",
+      "lean_fragment": "Odd ps.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then L divides P in the integers, or L is prime, or L has exactly two distinct prime divisors.",
+      "id": "three-alternatives",
+      "lean_fragment": "((ps.toFinset.sum (fun p => (p : ℤ))) ∣ (ps.toFinset.prod (fun p => (p : ℤ)))) ∨\n      (ps.toFinset.sum (fun p => p)).Prime ∨ (ps.toFinset.sum (fun p => p)).primeFactors.card = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e90f69ed7cb7c9dbff0ecd7a4b2b2f396c9f64ad",
+  "reading": {
+    "en": {
+      "contribution": "The three disjuncts appear in the original order. The last one counts distinct primes as in arXiv v2. The qualifier on the length applies to the entire disjunction.",
+      "credit": "Theophilus Agama proposed the trichotomy in 2018. The trureturing AgamaOddPrimePrefix.result refutes it with the first 93 odd primes, whose sum is 21035 = 5 × 7 × 601. The 2020 journal version uses primes dividing the sum to exponent exactly one. This target follows the preprint.",
+      "motivation": "The trichotomy connects the additive and multiplicative structure of initial segments of the odd primes.",
+      "statement": "Let H be the first n odd primes in increasing order, where n is a positive odd integer. Let L be their sum and P their product. Then L divides P in the integers, or L is prime, or L has exactly two distinct prime divisors.",
+      "title": "Agama’s Conjecture 3.1 on sums of odd-length prefixes of odd primes"
+    },
+    "zh": {
+      "contribution": "取前 n 个奇素数，按递增次序组成 H，其中 n 为正奇数。记元素和为 L，元素积为 P。则 L 在整数中整除 P，或 L 是素数，或 L 恰有两个不同的素因子。",
+      "credit": "Theophilus Agama 在 2018 年提出三择一猜想。trureturing 的 AgamaOddPrimePrefix.result 用前 93 个奇素数作出反例。其和为 21035 = 5 × 7 × 601。2020 年期刊版第三项另计指数恰为一的素因子，本站题目依预印本。",
+      "motivation": "三择一猜想把奇素数初段的和、积与元素和的素因子联系起来。",
+      "statement": "取前 n 个奇素数，按递增次序组成 H，其中 n 为正奇数。记元素和为 L，元素积为 P。则 L 在整数中整除 P，或 L 是素数，或 L 恰有两个不同的素因子。",
+      "title": "Agama 关于奇素数奇长初段之和的猜想 3.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-203448-AB69-AgamaOddPrimePrefixConjecture31",
+  "review_scope": {
+    "boundary_cases": "The singleton list containing 3 has odd length, and the first 93 odd primes are a longer admissible prefix. Pairwise order makes conversion to a finset preserve every element.",
+    "correspondence": {
+      "conclusion": "Then L divides P in the integers, or L is prime, or L has exactly two distinct prime divisors.",
+      "correspondence": "The three disjuncts appear in the original order. The last one counts distinct primes as in arXiv v2. The qualifier on the length applies to the entire disjunction.",
+      "definitions": "The primes begin at 3 and appear in increasing order without omissions. Completeness in the integers means that the sum divides the product. The function ω counts distinct prime divisors of the sum.",
+      "hypotheses": "Quantify over all finite increasing prefixes starting with 3 and ending at last, with exactly the odd primes up to last. Odd length includes the single-prime prefix.",
+      "reviewer": "site-review-yCFZREZs9BBSSWEd4otzvitWHwv6NbOVoG7VSrYXuNg",
+      "scope": "The three disjuncts appear in the original order. The last one counts distinct primes as in arXiv v2. The qualifier on the length applies to the entire disjunction.",
+      "source_statement": "Let H be the first n odd primes in increasing order, where n is a positive odd integer. Let L be their sum and P their product. Then L divides P in the integers, or L is prime, or L has exactly two distinct prime divisors."
+    },
+    "dependencies": "The inequalities, primality and finset primeFactors count are from Mathlib. Integer divisibility expresses Agama’s definition of a complete set.",
+    "domains": "Quantify over all finite increasing prefixes starting with 3 and ending at last, with exactly the odd primes up to last. Odd length includes the single-prime prefix.",
+    "nonvacuity": "The singleton list containing 3 has odd length, and the first 93 odd primes are a longer admissible prefix. Pairwise order makes conversion to a finset preserve every element.",
+    "preparer": "site-publication-e90f69ed7cb7c9dbff0ecd7a4b2b2f396c9f64ad",
+    "reviewer": "site-review-yCFZREZs9BBSSWEd4otzvitWHwv6NbOVoG7VSrYXuNg",
+    "source_sha256": "193a5b5f8f5c63303334f0199148263547ce7ab1b2cba03853a4f174c644ef64",
+    "target_digest": "2d34de7c6941c943665426104beeb48ace60279980e8215db313b3a3e85408eb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Theophilus Agama"
+    ],
+    "locator": "Complete Sets, arXiv:1802.05124v2, Definition 3.1 (p. 2) and Conjecture 3.1 (p. 5).",
+    "path": "README.md",
+    "prior_credit": "Theophilus Agama proposed the trichotomy in 2018. The trureturing AgamaOddPrimePrefix.result refutes it with the first 93 odd primes, whose sum is 21035 = 5 × 7 × 601. The 2020 journal version uses primes dividing the sum to exponent exactly one. This target follows the preprint.",
+    "revision": "e90f69ed7cb7c9dbff0ecd7a4b2b2f396c9f64ad",
+    "sha256": "193a5b5f8f5c63303334f0199148263547ce7ab1b2cba03853a4f174c644ef64"
+  },
+  "source_digest": "193a5b5f8f5c63303334f0199148263547ce7ab1b2cba03853a4f174c644ef64",
+  "sources": {
+    "README.md": {
+      "sha256": "193a5b5f8f5c63303334f0199148263547ce7ab1b2cba03853a4f174c644ef64"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (ps : List ℕ) (last : ℕ), (ps.head? = some 3 ∧ ps.getLast? = some last ∧\n    ps.Pairwise (· < ·) ∧ ∀ p : ℕ, p ∈ ps ↔ p.Prime ∧ Odd p ∧ p ≤ last) → Odd ps.length →\n    ((ps.toFinset.sum (fun p => (p : ℤ))) ∣ (ps.toFinset.prod (fun p => (p : ℤ)))) ∨\n      (ps.toFinset.sum (fun p => p)).Prime ∨ (ps.toFinset.sum (fun p => p)).primeFactors.card = 2\n)\n",
+    "state": "preparing",
+    "target_digest": "2d34de7c6941c943665426104beeb48ace60279980e8215db313b3a3e85408eb"
+  },
+  "target_id": "proposition"
+}
